@@ -54,33 +54,39 @@ function ClientForm({ initial, onClose }) {
       >
         <div className="grid grid-cols-2 gap-4">
           <Field label="Client type">
-            <select className={inputCls} value={form.client_type} onChange={set('client_type')}>
+            <select required className={inputCls} value={form.client_type} onChange={set('client_type')}>
               {TYPES.map(([v, l]) => <option key={v} value={v}>{l}</option>)}
             </select>
           </Field>
           <Field label="TIN">
-            <input className={inputCls} value={form.tin ?? ''} onChange={set('tin')} placeholder="000-000-000-000" />
+            <input required className={inputCls} value={form.tin ?? ''} onChange={set('tin')} placeholder="000-000-000-000" />
           </Field>
         </div>
         <Field label="Name *">
           <input required className={inputCls} value={form.name} onChange={set('name')} />
         </Field>
         <Field label="Trade name">
-          <input className={inputCls} value={form.trade_name ?? ''} onChange={set('trade_name')} />
+          <input required className={inputCls} value={form.trade_name ?? ''} onChange={set('trade_name')} />
         </Field>
         <div className="grid grid-cols-2 gap-4">
           <Field label="Contact person">
-            <input className={inputCls} value={form.contact_person ?? ''} onChange={set('contact_person')} />
+            <input required className={inputCls} value={form.contact_person ?? ''} onChange={set('contact_person')} />
           </Field>
           <Field label="Phone">
-            <input className={inputCls} value={form.phone ?? ''} onChange={set('phone')} />
+            <input required className={inputCls} value={form.phone ?? ''} onChange={set('phone')} />
           </Field>
         </div>
+        <Field label="Facebook">
+          <input required type="url" className={inputCls} value={form.facebook ?? ''} onChange={set('facebook')} />
+        </Field>
         <Field label="Email">
           <input type="email" className={inputCls} value={form.email ?? ''} onChange={set('email')} />
         </Field>
-        <Field label="Address">
-          <textarea rows={2} className={inputCls} value={form.address ?? ''} onChange={set('address')} />
+        <Field label="Address/LandMark">
+          <textarea required rows={1} className={inputCls} value={form.address ?? ''} onChange={set('address')} />
+        </Field>
+        <Field label="Registration Fee">
+          <input placeholder='₱'required className={inputCls} value={form.registration_fee ?? ''} onChange={set('registration_fee')} />
         </Field>
         <Field label="Notes">
           <textarea rows={2} className={inputCls} value={form.notes ?? ''} onChange={set('notes')} />
@@ -157,6 +163,7 @@ export default function Clients() {
                 <th className="px-4 py-3">Type</th>
                 <th className="px-4 py-3">TIN</th>
                 <th className="px-4 py-3">Contact</th>
+                <th className="px-4 py-3">Address/LandMark</th>
                 <th className="px-4 py-3">Status</th>
                 <th className="px-4 py-3" />
               </tr>
@@ -173,6 +180,9 @@ export default function Clients() {
                   <td className="px-4 py-3">
                     <div>{c.contact_person ?? '—'}</div>
                     <div className="text-xs text-slate-500">{c.phone ?? c.email}</div>
+                  </td>
+                  <td>
+                    <div className="text-s text-slate-500">{c.address}</div>
                   </td>
                   <td className="px-4 py-3">
                     <span className={`rounded-full px-2.5 py-0.5 text-xs font-medium ${c.is_active ? 'bg-emerald-100 text-emerald-800' : 'bg-slate-200 text-slate-600'}`}>
