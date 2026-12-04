@@ -1,0 +1,33 @@
+@import "tailwindcss";
+
+@theme {
+  --color-navy-950: #081634;
+  --color-navy-900: #0e2250;
+  --color-navy-800: #16306b;
+  --color-navy-700: #27498f;
+  --color-brand: #e8a317;
+  --color-brand-dark: #b97d00;
+  --color-paper: #f2f4f8;
+  --color-rule: #dde2ec;
+  --color-redink: #b3342d;
+  --font-sans: "IBM Plex Sans", ui-sans-serif, system-ui, sans-serif;
+  --font-display: "Bricolage Grotesque", "IBM Plex Sans", ui-sans-serif, sans-serif;
+}
+
+body { @apply bg-paper text-slate-800 antialiased; font-variant-numeric: tabular-nums; }
+h1, h2, h3 { font-family: var(--font-display); }
+:focus-visible { outline: 2px solid var(--color-brand); outline-offset: 2px; }
+
+/* Ledger paper: ruled lines plus a double margin rule */
+.ledger {
+  background-color: var(--color-navy-900);
+  background-image:
+    linear-gradient(90deg, transparent 0 3.4rem, rgba(232,163,23,.6) 3.4rem calc(3.4rem + 1px), transparent calc(3.4rem + 1px) calc(3.4rem + 5px), rgba(232,163,23,.3) calc(3.4rem + 5px) calc(3.4rem + 6px), transparent calc(3.4rem + 6px)),
+    repeating-linear-gradient(180deg, transparent 0 2rem, rgba(255,255,255,.07) 2rem calc(2rem + 1px));
+}
+
+@keyframes settle { from { opacity: 0; transform: translateY(10px); } to { opacity: 1; transform: none; } }
+@keyframes pop { from { opacity: 0; transform: scale(.97); } to { opacity: 1; transform: none; } }
+.settle { animation: settle .5s ease-out both; }
+.pop { animation: pop .16s ease-out both; }
+@media (prefers-reduced-motion: reduce) { .settle, .pop { animation: none; } }
